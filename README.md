@@ -64,6 +64,14 @@ Two extra checks:
   counterpart align to pig more than to other mammals? (`scripts/window_scan.py`)
 - **Test 4: Y chromosome.** The window scan on chrY, plus McCarthy's Y
   statistic with controls.
+- **Test 5: pig-only repeats.** Pig genomes carry ~1.4 million copies of
+  repeat families no primate has (PRE-1 SINEs and others). Real copies are
+  searched for with BLAST in human, chimp, bonobo and gorilla, with cow, dog and
+  mouse repeats as controls and planted copies as a positive control.
+  (`scripts/repeat_queries.py`, `scripts/run_repeat_blast.sh`)
+- **Test 6: great-ape ancestor.** Test 1 moved up a level: all great apes
+  against Old World monkeys, with New World monkeys as the outgroup, in case
+  the cross predates the human–chimp split. (`scripts/ape_monkey_sites.py`)
 - **Reproducing McCarthy's 40-mer scan.** `kmersweep/` is a Rust re-implementation
   of his "BOOMSTICK" search. It uses a pigeonhole index: with ≤5 mismatches in
   40 bases, one of three 13-base blocks has ≤1 mismatch, so every query block
@@ -112,4 +120,19 @@ scripts/get_genomes.sh susScr11 bosTau9 canFam6 mm39 hg38 hs1 panPan3 panTro6 go
 scripts/run_boomstick.sh
 uv run python scripts/summarize_boomstick.py results/boomstick --metric greedy_fwd
 PAIRED=1 uv run python scripts/summarize_boomstick.py results/boomstick
+
+# Test 5: pig-only repeats (needs NCBI BLAST+ unpacked in tools/ and UCSC
+# rmsk.txt.gz for susScr11 bosTau9 canFam6 mm39 hg38 in data/rmsk/)
+uv run python scripts/repeat_queries.py susScr11 --exclude mm39 --out data/repeats/pig.fa
+uv run python scripts/repeat_queries.py bosTau9 --exclude mm39 --out data/repeats/cow.fa
+uv run python scripts/repeat_queries.py canFam6 --exclude mm39 --out data/repeats/dog.fa
+uv run python scripts/repeat_queries.py mm39 --exclude susScr11 bosTau9 canFam6 --out data/repeats/mouse.fa
+# split each into <sp>.L1.fa / <sp>.noL1.fa, build BLAST dbs in data/blastdb/, then:
+uv run python scripts/repeat_controls.py
+scripts/run_repeat_blast.sh
+uv run python scripts/summarize_repeats.py > results/repeats/summary.md
+
+# Test 6: great-ape ancestor vs Old World monkeys
+scripts/run_apes.sh
+uv run python scripts/summarize.py results/apes/chr{?,??}.counts.tsv --plot results/apes/D_apes_unmasked.png
 ```

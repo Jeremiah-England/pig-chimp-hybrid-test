@@ -1,8 +1,11 @@
 # Findings
 
 **Bottom line: we find no trace of pig ancestry in the human genome.** We ran
-four tests, each with six control mammals and with spike-in positive controls
-showing the test can see planted pig DNA. Pig always behaves like the controls.
+six tests, each with control mammals and with positive controls showing the
+test can see planted pig DNA. Pig always behaves like the controls. None of
+the ~1.4 million copies of pig-only repeat elements (PRE-1) appears in human,
+chimp, bonobo or gorilla, and pushing the cross back to the great-ape ancestor
+doesn't help.
 We also reproduced McCarthy's own 40-mer statistic. His numbers come out about
 the same as his, but cow, dog and mouse show the same "human excess" (mouse
 three times as strongly as pig), and the result changes sign depending on
@@ -121,6 +124,107 @@ complete human Y (T2T) reverses it.
 **Window scan on chrY:** pig barely aligns to the human Y (886 usable windows,
 against 4,000–7,500 for cow, horse, dog and elephant). Its strongest window
 is a = 15, b = 3, which is noise. No pig fragments.
+
+## Test 5: Pig-only repeat elements
+
+This is the test that depends least on alignments or statistics. The pig
+genome is full of repeat families that no primate has, mainly the PRE-1 family
+of short tRNA-derived repeats (SINEs). There are about 1.4 million copies in
+pig. Hybrid ancestry would bring thousands of copies along, and they stay
+recognizable for tens of millions of years even after the surrounding DNA is
+broken into short pieces.
+
+We took the 133 pig repeat families whose names never appear in the human or
+mouse RepeatMasker annotation (PRE-1, other pig SINEs, pig L1 subfamilies, pig
+retroviruses and DNA transposons) and pulled 40 real copies of each from the
+pig genome: the 20 youngest and 20 at random. Cow-, dog- and mouse-specific
+families were done the same way as controls. We searched every ape genome with
+BLAST (dc-megablast, e ≤ 1e-10, ≥ 80 bp), merged hits into loci, and called a
+locus strong if its best hit had ≥ 80% identity over ≥ 150 bp.
+
+**Positive controls.**
+
+- *Real pig copies.* Searching pig chromosome 18 finds 96% of the 36,636
+  pig-specific copies there: 99.8% of the youngest, 93% of copies 20–25% worn
+  down from their family consensus, and 75% of the oldest.
+- *Planted copies.* Inserting 300 pig copies (with 2% extra mutations) into
+  human chr21: the search finds 287 (96%). On normal human chr21, the pig SINE
+  queries find nothing at all.
+
+**Strong loci (≥ 80% identity, ≥ 150 bp) in each ape genome:**
+
+| query species | class | human GRCh38 | human T2T | chimp | bonobo | gorilla |
+|---|---|---|---|---|---|---|
+| pig | SINE (PRE-1 etc.) | **0** | **0** | 0 | 0 | 0 |
+| pig | LTR | 10 | 10 | 8 | 6 | 8 |
+| pig | DNA | 408 | 388 | 398 | 392 | 375 |
+| pig | L1 | 1,087 | 1,035 | 1,039 | 1,045 | 1,058 |
+| cow | LTR | 58 | 59 | 55 | 58 | 63 |
+| cow | DNA | 508 | 496 | 494 | 488 | 485 |
+| cow | L1 | 397 | 376 | 374 | 361 | 375 |
+| dog | DNA | 2,297 | 2,236 | 2,190 | 2,179 | 2,125 |
+| mouse | LTR | 102 | 89 | 86 | 82 | 82 |
+
+(All loci, weak ones included, are in [repeats/summary.md](repeats/summary.md).)
+
+- **Pig SINEs: no copies in any ape.** GRCh38 has 7 weak "loci", all the
+  first 81 bases of one human tRNA gene (tRNA-Glu on chr6, listed 7 times
+  because GRCh38 also includes 6 alternate versions of that region). PRE-1 descends
+  from a tRNA, so its first ~80 bases still match. Cow and dog SINEs hit
+  human tRNA genes the same way.
+- **The other classes are flat across the apes.** Every strong pig DNA, LTR
+  and L1 hit in human sits on a human repeat already annotated as the same
+  ancient family (Tigger DNA transposons, ERV1 retroviruses, L1). Human, chimp,
+  bonobo and gorilla carry them in nearly equal numbers, and dog and cow
+  queries find as many or more. They are old elements every mammal inherited,
+  not new arrivals.
+- **L1 identities are distributed identically in every ape.** Loci with ≥ 85%
+  identity to a pig L1 make up 0.147–0.156% of hits in every ape genome,
+  gorilla (0.153%) included.
+
+Because the pig-only families are absent from *all* the apes, this also
+rules out pig DNA entering their common ancestor (see test 6).
+
+## Test 6: Pig DNA in the great-ape ancestor?
+
+If the hybridization happened before humans and chimps split, both would carry
+the pig DNA and tests 1–4 couldn't see it. This is test 1 moved one level up the
+tree: at sites where all four great apes agree (human = chimp = gorilla =
+orangutan), Old World monkeys agree (rhesus = green monkey), and New World
+monkeys give the ancestral base (marmoset = squirrel monkey), how often does
+each mammal carry the ape-derived change compared with the monkey-derived one?
+
+![D by species, great apes vs Old World monkeys](apes/D_apes_unmasked.png)
+
+| species | ape-derived sites | T shares ape change | T shares monkey change | D ± SE |
+|---|---|---|---|---|
+| pig | 5,165,189 | 18.61% | 14.54% | +0.1226 ± 0.0006 |
+| cow | 5,426,518 | 18.92% | 14.82% | +0.1217 ± 0.0006 |
+| dolphin | 5,751,237 | 17.60% | 13.32% | +0.1385 ± 0.0006 |
+| horse | 6,233,969 | 17.29% | 13.04% | +0.1402 ± 0.0006 |
+| dog | 5,809,950 | 18.60% | 14.47% | +0.1248 ± 0.0006 |
+| mouse | 3,942,012 | 22.30% | 18.45% | +0.0944 ± 0.0006 |
+| elephant | 5,443,844 | 18.85% | 14.48% | +0.1310 ± 0.0006 |
+
+(Non-repeat sites, autosomes, 2,700 one-Mb blocks.
+[All sites](apes/summary_all.md) give the same picture.)
+
+Every mammal leans toward the apes, which is a systematic effect of this site
+pattern (for example, monkeys have evolved faster, so monkey-specific changes
+are more often unique to them). Pig is again in the middle: just above cow, below
+dog, dolphin, horse and elephant.
+
+Pig's closest relative in the set, cow, gives the sharpest comparison:
+
+| pig DNA planted in all four apes | D(pig) − D(cow) |
+|---|---|
+| 0 (real data) | +0.0009 ± 0.0006 (Z = 1.5) |
+| 0.003% | +0.0041 ± 0.0007 (Z = 6.0) |
+| 0.01% | +0.0075 ± 0.0008 |
+| 0.03% | +0.0130 ± 0.0009 |
+
+So pig DNA above about 0.003% of the genome is ruled out for the shared
+great-ape ancestor too.
 
 ## Reproducing McCarthy's 40-mer test
 

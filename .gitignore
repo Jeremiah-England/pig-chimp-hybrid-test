@@ -4,3 +4,5 @@ __pycache__/
 logs/
 refs/
 kmersweep/target/
+tools/
+results/repeats/*.hits.tsv.gz
