@@ -9,6 +9,9 @@ often matches pig.
 
 This repo tests that claim ourselves.
 
+**Read the full write-up: [REPORT.md](REPORT.md)** (background, six tests, a
+reproduction of the preprint's analysis, and figures).
+
 ## The problem with the naive count
 
 At a site where human and chimp/bonobo differ, one of them changed and the
@@ -81,7 +84,7 @@ Two extra checks:
   week. It's run with pig, cow, dog and mouse 40-mers against human (GRCh38 and
   T2T), bonobo, chimp and gorilla. See [PAPER_NOTES.md](PAPER_NOTES.md).
 
-Results: [`results/FINDINGS.md`](results/FINDINGS.md).
+Results: [REPORT.md](REPORT.md) (narrative) and [`results/FINDINGS.md`](results/FINDINGS.md) (tables).
 
 ## Data
 

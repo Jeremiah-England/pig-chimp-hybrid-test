@@ -77,8 +77,8 @@ gives a large `a` and a near-zero `b`, and only for pig.
 **Fragment-like windows** (a ≥ 20, b ≤ a/10): pig has 106, every one of
 which also lights up for at least one other mammal. These are places where the
 *chimp* sequence is unusual, so human sides with every outgroup at once.
-**Windows that light up for pig alone: 0**, at every threshold we tried. Dog
-has a few (4), the only species with any.
+**Windows that light up for pig alone: 0**, at every threshold we tried. A
+few other mammals have a handful (dog 4, horse 2, elephant 2, dolphin 1).
 
 Positive control (chr21): planted pig fragments give windows with a = 77–262
 and b = 0, easily visible even with only ~4 planted on the chromosome. The
