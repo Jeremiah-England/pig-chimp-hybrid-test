@@ -55,6 +55,26 @@ Two extra checks:
    pig contribution the test could detect, which matters given McCarthy's
    argument that backcrossing diluted the pig signal.
 
+## Other tests
+
+- **Test 2: window scan.** In each 1 kb window, does human side with T against
+  chimp at many sites? A pig fragment would light up for pig alone.
+  (`scripts/window_scan.py`)
+- **Test 3: human-specific sequence.** Does human sequence with no ape
+  counterpart align to pig more than to other mammals? (`scripts/window_scan.py`)
+- **Test 4: Y chromosome.** The window scan on chrY, plus McCarthy's Y
+  statistic with controls.
+- **Reproducing McCarthy's 40-mer scan.** `kmersweep/` is a Rust re-implementation
+  of his "BOOMSTICK" search. It uses a pigeonhole index: with ≤5 mismatches in
+  40 bases, one of three 13-base blocks has ≤1 mismatch, so every query block
+  and its 1-mismatch variants go into a flat 4¹³ table and each genome
+  position is looked up once. It gives the same hits as brute force on
+  validation segments, in about 4 minutes per genome rather than about a
+  week. It's run with pig, cow, dog and mouse 40-mers against human (GRCh38 and
+  T2T), bonobo, chimp and gorilla. See [PAPER_NOTES.md](PAPER_NOTES.md).
+
+Results: [`results/FINDINGS.md`](results/FINDINGS.md).
+
 ## Data
 
 UCSC `hg38` 100-way vertebrate multiz alignment
@@ -66,12 +86,30 @@ The 100-way alignment has no bonobo, so we use chimp. Chimp and bonobo are
 equally related to humans (they split from each other after the human line
 split off), so the test works the same either way.
 
+For the 40-mer reproduction: UCSC genome FASTAs for hg38, hs1 (T2T),
+panPan3 (bonobo, the assembly McCarthy used), panTro6, gorGor6, susScr11 (pig,
+the assembly McCarthy used), bosTau9, canFam6, mm39.
+
+About 80 GB in total, kept in `data/` (git-ignored).
+
 ## Running it
 
 ```bash
 uv sync
-./run.sh chr21          # downloads ~0.9 GB, counts, summarizes
-./run.sh chr21 chr22    # more chromosomes
-```
+(cd kmersweep && RUSTFLAGS="-C target-cpu=native" cargo build --release)
 
-Results go to `results/`. See [`results/FINDINGS.md`](results/FINDINGS.md).
+# Test 1 (+ spike-ins), one chromosome or all of them
+scripts/process_chrom.sh chr21
+seq 1 22 | sed 's/^/chr/' | xargs -P 4 -I{} scripts/process_chrom.sh {}
+uv run python scripts/summarize.py results/chr{?,??}.counts.tsv --plot results/D_unmasked_genome.png
+
+# Tests 2-4 (window scan); needs data/chrY.maf.gz for Y
+scripts/run_windows.sh
+uv run python scripts/show_windows.py results/windows/chr{?,??}.json
+
+# McCarthy's 40-mer scan
+scripts/get_genomes.sh susScr11 bosTau9 canFam6 mm39 hg38 hs1 panPan3 panTro6 gorGor6
+scripts/run_boomstick.sh
+uv run python scripts/summarize_boomstick.py results/boomstick --metric greedy_fwd
+PAIRED=1 uv run python scripts/summarize_boomstick.py results/boomstick
+```
