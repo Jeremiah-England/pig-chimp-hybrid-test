@@ -461,8 +461,8 @@ def fig_test5():
     ax2.annotate("0 in every ape", (0, 0), xytext=(0, 400), textcoords="data", ha="center", fontsize=8.5, color=PIG,
                  arrowprops={"arrowstyle": "-|>", "color": PIG, "lw": 1})
     fig.tight_layout()
-    fig_note(fig, "Each class is searched with real copies of repeat families found only in that lineage. Non-SINE hits land on "
-                  "human repeats of the same ancient families, in every ape.")
+    fig_note(fig, "Each class is searched with real copies of repeat families found only in that lineage. In human, all but 5 of "
+                  "1,505 strong non-SINE pig hits land on repeats already annotated as the same broad family.")
     save(fig, "10_test5_repeats")
 
 

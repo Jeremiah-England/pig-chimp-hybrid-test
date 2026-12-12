@@ -14,19 +14,22 @@ repository; see [Reproducing this](#appendix-reproducing-this).*
   human version tends to match pig.
 - We tested this directly with public genome data, using six different tests.
   Every test includes other mammals (cow, dog, mouse and others) as
-  **controls**, and every test was checked by **planting pig DNA** into
-  the genome to confirm it can find pig ancestry when it is there.
+  **controls**, and the main tests were checked by **planting pig DNA** into
+  the genome to confirm they find pig ancestry when it is there.
 - **Pig always behaves like the controls.** The planted DNA shows these tests
   would catch pig ancestry down to about 0.003% of the genome. The
-  preprint implies about 2.3%.
+  preprint's 72 million pig-matching positions alone would be 2.3%.
+- The preprint's core claim is that where human and bonobo differ, the human
+  base nearly always matches pig. Where human and chimp differ, pig matches
+  the human base at **43%** of sites, and cow at 43% too.
 - The strongest single result: the pig genome carries about 1.4 million
-  copies of a repeat element family (PRE-1) that no primate has. A hybrid
-  would carry thousands of these. **Human, chimp, bonobo and gorilla
-  genomes contain none.**
-- We rebuilt McCarthy's own measurement and get nearly the same number he
-  does. Run with cow, dog and mouse in place of pig, it gives the same kind of
-  result, and mouse gives three times the "signal" pig does. The statistic
-  measures differences between genome assemblies, not ancestry.
+  copies of short repeat elements (PRE-1 and related families) that no
+  primate has. The amount of pig DNA claimed would carry roughly 40,000 of
+  them. **Human, chimp, bonobo and gorilla genomes contain none.**
+- We rebuilt McCarthy's own measurement. We also find human ahead of bonobo
+  for pig 40-mers, and we match his Y-chromosome number closely. But cow, dog
+  and mouse 40-mers give the same kind of result, mouse three times as
+  strongly as pig, so the statistic doesn't single out pig.
 
 ---
 
@@ -90,6 +93,12 @@ and concludes that essentially all the positions where human and bonobo
 differ have the pig version in humans. Multiplying out gives about 72 million
 "pig-human unique nucleotides", around 2.3% of the genome.
 
+Those 72 million are single positions, not stretches of DNA. Under a hybrid
+origin they would sit inside pig-derived stretches, and even pure pig DNA
+matches chimp at most positions. So the claim implies *at least* 2.3% of the
+genome is of pig origin, and probably several times more. We use 2.3% as a
+conservative figure throughout.
+
 Before running anything, a few problems stand out (more detail in
 [PAPER_NOTES.md](PAPER_NOTES.md)):
 
@@ -140,9 +149,11 @@ Two points matter here:
    at every one of them the human base would match pig. That is a strong
    local signal.
 2. **Breaking DNA into pieces doesn't reduce the amount.** Recombination
-   changes how pig DNA is arranged, not how much of it there is. Only
-   selection or drift changes the total. If 2.3% of our genome were pig, it
-   would still be 2.3%, just in smaller pieces.
+   changes how pig DNA is arranged, not how much of it there is. Backcrossing
+   to chimps dilutes it, and selection or drift can change it, but those
+   effects are already built into the amount the preprint claims is still
+   there today. If 2.3% of our genome were pig, it would be 2.3% in small
+   pieces.
 
 So pig ancestry should show up in several independent ways:
 
@@ -161,7 +172,7 @@ So pig ancestry should show up in several independent ways:
 - The UCSC 100-species alignment of the human genome (hg38 multiz100way),
   chromosomes 1–22 and Y. It lines up each human base with the matching base
   in chimp, gorilla, orangutan, rhesus and other monkeys, pig, cow, dolphin,
-  horse, dog, mouse, elephant and many more. About 60 GB compressed.
+  horse, dog, mouse, elephant and many more. About 67 GB compressed.
 - Full genome sequences for human (GRCh38, and the complete T2T-CHM13
   assembly), bonobo, chimp, gorilla, pig, cow, dog and mouse, from UCSC.
 - RepeatMasker annotations (which stretches of each genome are which repeat
@@ -173,12 +184,13 @@ So pig ancestry should show up in several independent ways:
    cow, dolphin, horse, dog, mouse and elephant (some tests use a subset). Cow
    and dolphin are pig's fellow even-toed ungulates, the closest relatives
    in the set. Technical biases, like errors in the chimp assembly or
-   alignment artifacts, affect every species. **Pig ancestry has to make pig
+   alignment artifacts, tend to affect every species alike. **Pig ancestry has to make pig
    stand out from the controls.**
-2. **Positive controls.** For each test we plant pig DNA into the genome
-   (copying pig bases into random 1,000-base windows of the human sequence,
-   or inserting pig repeat copies) and rerun the test. This shows whether the
-   test can see pig DNA, and how little it can see.
+2. **Positive controls.** For tests 1, 2, 5 and 6 we plant pig DNA into the
+   genome (copying pig bases into random 1,000-base windows of the human
+   sequence, or inserting pig repeat copies) and rerun the test. This shows
+   whether the test can see pig DNA, and how little it can see. Tests 3 and 4
+   rely on the control species alone.
 
 ## 5. Test 1: shared mutations, human vs chimp
 
@@ -224,11 +236,25 @@ the alignment (a sequencing error in chimp looks like a "chimp-derived"
 change that no other species shares). **Pig sits in the middle of the
 controls**, below cow, dolphin, mouse and elephant.
 
+Pig does differ significantly from some controls (above horse by 4 standard
+errors, below cow and dolphin by under 2), but in both directions and by small
+amounts. Every species has its own small offset, and pig's is unremarkable.
+
 **Sensitivity.** The hollow points are the same test after planting pig DNA
-into random 1 kb windows of the human genome. With just 0.003% of the genome
-replaced (about 90,000 bases in total), pig moves above every control. At
-0.03% it is far outside. McCarthy's estimate of 2.3% would be about 800 times
-the amount this test clearly detects.
+into random 1 kb windows of the human genome. With just 0.003% of 1 kb
+windows replaced (about 90,000 bases of windows, of which only the bases that
+align to pig actually change), pig moves above every control. At 0.03% it is
+far outside. McCarthy's estimate of 2.3% would be about 800 times the amount
+this test clearly detects.
+
+**The literal claim, checked directly.** The preprint says that where human
+and bonobo differ, the human base matches pig at essentially all positions.
+We can count that directly. At aligned sites where human and chimp differ
+(and gorilla and orangutan agree) and pig has a base, pig matches the human base at **43.3%** and
+the chimp base at 41.2%. Cow gives 43.4% and 41.1%, dog 43.5% and 41.3%. No
+mammal comes close to "essentially all", and pig is indistinguishable from
+cow. The small lean toward human in every species is the same bias as the
+positive D above.
 
 ## 6. Test 2: scanning for pig fragments
 
@@ -262,9 +288,9 @@ whether it lights up for pig alone, or for other mammals too:
 ![Fragment-like windows are shared](results/figures/05_test2_unique.png)
 
 Pig has 106 such windows, and **every one** also lights up for at least one
-other mammal. Those are places where the *chimp* sequence is unusual (an
-assembly error or a chimp-specific change), so human sides with every
-outgroup at once. Pig has **zero** windows of its own. A few other mammals
+other mammal. These are most likely places where the *chimp* sequence is
+unusual (an assembly error, a misaligned duplicate, or a burst of
+chimp-specific change), so human sides with every outgroup at once. Pig has **zero** windows of its own. A few other mammals
 have a handful (dog 4, horse 2, elephant 2, dolphin 1), so this is the
 expected background rate, and pig falls at the bottom of it.
 
@@ -282,9 +308,11 @@ For each mammal we measured what fraction of those bases align to it.
 
 **Result.** Human-specific DNA aligns to pig *less* often (1.41%) than to
 any control except mouse. The identity where it does align is unremarkable
-(70.4% for pig, 68–73% for the others). Human-specific DNA is mostly recent
-duplications and new repeat insertions within the primate lineage. None of it
-looks pig-derived.
+(70.4% for pig, 68–73% for the others), typical of any two mammals, not of
+DNA that came from pig a few million years ago (which would be well above
+90%). Human-specific sequence in this alignment is a mix of primate repeat
+insertions, recent duplications, and regions missing from the older ape
+assemblies. None of it looks pig-derived.
 
 ## 8. Test 4: the Y chromosome
 
@@ -309,10 +337,12 @@ reference Y (GRCh38) and the first complete human Y (T2T, 2023).
 
 We reproduce his number almost exactly. But cow and dog 40-mers show the same
 excess against the GRCh38 Y, and with the complete T2T Y the pig excess
-disappears (−8.5%) while dog swings to −47%. Over half of the GRCh38 Y was
-never sequenced; T2T filled it in with large repetitive regions. What this
-statistic measures on the Y is how much of each assembly is present and how
-repetitive it is.
+disappears (−8.5%) while dog swings to −47%. More than half of the Y was
+missing from GRCh38; T2T filled it in, mostly with large repetitive regions.
+On the Y, the statistic is driven by which parts of the chromosome each
+assembly contains. Note also that each Y comparison rests on only about 250
+segments, so the error bars are wide (±5%); the paper's +12.4% came with
+none.
 
 The window scan from Test 2, run on the Y, finds nothing either: pig aligns
 to only 886 usable windows of the human Y (versus 4,000–7,500 for cow, horse,
@@ -323,15 +353,21 @@ dog and elephant), and the strongest has a = 15, b = 3.
 This is the test that depends least on alignments, statistics or assembly
 quality.
 
-**Why it works.** About half of any mammal genome consists of repeat
+**Why it works.** Roughly half of a mammal genome consists of repeat
 elements, sequences that copy themselves around the genome. Different
-lineages have their own families. Pigs have a family of short repeats called
-**PRE-1** (derived from a tRNA gene) with about 1.4 million copies in the pig
-genome, plus other pig-specific repeats. No primate has them. A hybrid
-ancestor would have brought thousands of these copies into the human
-lineage. Once inserted, a copy doesn't move again; it just slowly
-accumulates mutations, staying recognizable for tens of millions of years even
-if the DNA around it is cut into small pieces.
+lineages have their own families. Pigs have short repeats (SINEs) called
+**PRE-1** and related families, derived from tRNA genes, with about 1.4
+million copies in the pig genome (about one every 1.8 kb), plus other
+pig-specific repeats. No primate has them. Most of these copies are old
+(typically 15–20% diverged from their family's original sequence), so they
+were already in pig ancestors long before any hybridization could have
+happened. Once inserted, a copy doesn't move again; it just slowly
+accumulates mutations, staying recognizable for tens of millions of years
+even if the DNA around it is cut into small pieces.
+
+**How many to expect.** At one pig SINE per 1.8 kb, the claimed 2.3% of the
+human genome (about 71 million bases) would carry roughly **40,000** pig SINE
+copies. Even 0.01% would carry about 170.
 
 **Method.**
 
@@ -378,22 +414,23 @@ if the DNA around it is cut into small pieces.
   times because GRCh38 includes 6 alternate versions of that region of chr6).
   PRE-1 evolved from a tRNA gene, so its first stretch still resembles one.
   Cow and dog SINEs hit human tRNA genes the same way.
-- **The other classes are flat across the apes.** Every strong pig DNA
-  transposon, retrovirus and L1 hit lands on a human repeat already annotated
-  as belonging to the same ancient family (Tigger, ERV1, L1). These families
-  spread before pigs and primates split, around 90 million years ago, so both
-  lineages carry related copies. Human, chimp, bonobo and gorilla carry them
-  in nearly equal numbers, and dog and cow queries find as many or more.
+- **The other classes are flat across the apes.** All but 5 of the 1,505
+  strong pig DNA transposon, retrovirus and L1 hits in GRCh38 land on a human
+  repeat already annotated as the same broad family (Tigger, ERV1, L1). These
+  family lineages are older than the pig–primate split (around 90 million
+  years ago), so both lineages carry related copies, and a pig subfamily can
+  resemble a primate one closely enough to hit. Human, chimp, bonobo and
+  gorilla carry them in nearly equal numbers, and dog and cow queries find as many or more.
 - **The L1 matches look the same in every ape.** The share of L1 hits with
   ≥ 85% identity to a pig L1 is 0.147–0.156% in every ape genome.
 
-A pig–chimp hybrid would have carried pig-only repeats into its descendants.
-They aren't there in humans, and they aren't in chimp, bonobo or gorilla
-either.
+A pig–chimp hybrid would have carried pig-only repeats into its descendants:
+tens of thousands for the claimed amount, and hundreds even for a trace. They
+aren't there in humans, and they aren't in chimp, bonobo or gorilla either.
 
 ## 10. Test 6: an earlier cross, into all great apes
 
-The tests above compare human with chimp. A believer could move the
+Tests 1–4 compare human with chimp. A believer could move the
 hybridization earlier: if it happened before humans and chimps split, both
 would carry the pig DNA and comparing them would show nothing. (This isn't
 McCarthy's claim, which is specifically about humans, but it's the obvious
@@ -415,8 +452,10 @@ all four ape sequences at once.
 
 **Result.** About 5–6 million informative sites per species, 2,700 blocks.
 Every mammal leans strongly toward the ape side here (D ≈ +0.09 to +0.14).
-That's a general property of this site pattern (most likely differences in
-how fast the ape and monkey lineages evolved), not gene flow. Pig is again in the middle: +0.1226, just
+We haven't pinned down why this pattern leans so strongly; possibilities
+include different mutation rates on the ape and monkey branches and errors in
+the monkey assemblies. Whatever the cause, it affects every mammal, so it
+isn't specific to pig. Pig is again in the middle: +0.1226, just
 above cow (+0.1217) and below dog, elephant, dolphin and horse.
 
 The controls spread widely here, so the sharpest comparison is between pig
@@ -426,16 +465,25 @@ and its closest relative in the set, cow:
 
 In the real data pig and cow are indistinguishable (+0.0009 ± 0.0006).
 Planting pig DNA in just 0.003% of the apes' genome moves pig six standard
-errors above cow. An earlier cross into the great-ape ancestor is ruled out
+errors above cow. A cross into the ancestor of all great apes is ruled out
 at the same level as a human-only one.
+
+**What this test doesn't cover.** It uses only sites where all four great
+apes agree, including orangutan. A cross *after* orangutans (or gorillas)
+branched off but *before* humans and chimps split would leave pig DNA in
+human and chimp but not orangutan, and those sites drop out of both this
+test and Test 1. Test 5 closes that gap: the pig repeats are missing from
+human, chimp, bonobo and gorilla alike, so no cross at any point in great-ape
+history left them behind.
 
 ## 11. Rebuilding McCarthy's measurement
 
 Separately from the tests above, we wanted to know why McCarthy got the
 number he got. So we rebuilt his analysis from the paper's description:
 
-- 800,536 pig 40-mers, one every 3,000 bases (his 813,194; the small
-  difference comes from skipping 40-mers that contain unknown bases)
+- 800,536 pig 40-mers, one every 3,000 bases (his 813,194; we skip 40-mers
+  containing unknown bases or low-complexity sequence, and his exact
+  filtering isn't described)
 - a match = at least 35 of 40 bases identical, no gaps
 - 101,136-base segments; drop segments more than half `N`, and zero-match
   segments
@@ -443,10 +491,14 @@ number he got. So we rebuilt his analysis from the paper's description:
   claimed by at most one 40-mer
 
 Our segment counts match his closely (human 26,771 vs his 26,775; bonobo
-25,876 vs 25,894). Our absolute match counts are higher than his at every
-identity level (his program evidently misses some matches, through some
-detail the paper doesn't describe), but the human-vs-bonobo comparison
-behaves the same at any sensitivity.
+25,876 vs 25,894). Our match counts are 5–25 times higher than his at every
+identity level, so his program evidently finds only some of the matches,
+through some detail the paper doesn't describe. That also changes the size
+of the human excess: we get **+4.8%** for pig 40-mers where he reports
++1.3%. The direction is the same, and on the Y chromosome our number
+(+11.8%) is close to his (+12.4%). Because we can't match his sensitivity
+exactly, what matters below is the comparison between species run through
+the same program.
 
 Then we did what the paper didn't: ran it with cow, dog and mouse 40-mers,
 and against the complete T2T human genome, chimp and gorilla.
@@ -467,19 +519,31 @@ What this shows:
 - **Human beats bonobo for every species**, not just pig. Mouse 40-mers give
   three times pig's effect and dog nearly twice. By the paper's reasoning,
   humans would be mouse–bonobo hybrids before pig–bonobo ones.
-- **Compared on the same segments**, pig is *less* human-biased than dog
-  (−3.2% ± 0.2) and mouse (−9.0% ± 0.4), and about level with cow
-  (+1.3% ± 0.2).
-- **The assembly matters as much as the effect.** GRCh38 and T2T are both
-  human, yet their per-segment counts differ by 1.3%, the size of McCarthy's
-  whole result. Measured per million bases of sequence instead of per
-  segment, the T2T human genome scores *below* bonobo for pig 40-mers.
-- **Chimp ≈ bonobo, gorilla a bit higher.** The pattern follows the genome
-  assemblies, not any species' ancestry.
+- **Compared on the same segments** (pig matches divided by control matches,
+  human relative to bonobo):
 
-We haven't pinned down exactly which assembly features drive the mouse
-excess. But since every species shows the effect, and pig is in the middle
-of them, the statistic cannot be measuring pig ancestry.
+  | ratio | human GRCh38 | human T2T | chimp | gorilla |
+  |---|---|---|---|---|
+  | pig ÷ cow | +1.27% ± 0.22 | +1.55% ± 0.22 | +0.68% ± 0.21 | +0.51% ± 0.22 |
+  | pig ÷ dog | −3.17% ± 0.20 | −4.24% ± 0.22 | +0.42% ± 0.20 | −1.57% ± 0.20 |
+  | pig ÷ mouse | −8.98% ± 0.44 | −10.87% ± 0.45 | −0.25% ± 0.49 | −2.38% ± 0.48 |
+
+  Pig ancestry in humans would make all three human ratios positive. Against
+  dog and mouse they're strongly *negative*. Against cow, pig does come out
+  slightly ahead in human (+1.3%, statistically clear). But chimp, which no
+  one proposes has pig ancestry, shows half that much against bonobo, and
+  the ratios between any two query species move by several percent from one
+  assembly to another (pig ÷ mouse: −9% to −11%). A 1.3% shift in one pair is
+  within that range.
+- **The assembly matters as much as the effect.** GRCh38 and T2T are both
+  human, yet pig's excess over bonobo differs between them by 1.3 percentage
+  points, the size of McCarthy's whole result. Measured per million bases of
+  sequence instead of per segment, the T2T human genome scores *below*
+  bonobo for pig 40-mers.
+
+We haven't pinned down which assembly features drive these differences, or
+why mouse 40-mers are affected most. But a measure that rates humans three
+times more "mouse" than "pig" cannot be read as evidence of pig ancestry.
 
 ## 12. Did it need a supercomputer?
 
@@ -497,7 +561,8 @@ gives the same matches as brute force on test segments.
 
 ![Compute comparison](results/figures/09_compute.png)
 
-This is the same principle every short-read aligner (BWA, Bowtie) uses.
+Indexing instead of comparing everything with everything is also how
+standard sequence-search tools (BLAST, BWA, Bowtie) work.
 
 ## 13. What a believer could still argue
 
@@ -507,11 +572,11 @@ escape routes and where they stand:
 | argument | status |
 |---|---|
 | The pig DNA is in short pieces the tests miss | A 300-base piece still carries ~100 pig-matching differences; Tests 1 and 6 count every site individually, and Test 5's repeat copies are only ~300 bases long anyway. |
-| The cross happened before the human–chimp split | Test 6, and the absence of pig repeats from every ape (Test 5). |
+| The cross happened before the human–chimp split | Test 6 for a cross into all great apes; for any timing, the absence of pig repeats from human, chimp, bonobo and gorilla (Test 5). |
 | The pig DNA sits where alignments don't reach (repeats, unfinished regions) | Test 3 covers human-only sequence; Test 5 searches whole genomes, including the complete T2T assembly, without any alignment. |
 | Selection removed most of the pig DNA | Then the claimed 2.3% is gone too; what remains would have to be under 0.003%. |
-| The father was an extinct pig relative, not a modern pig | An extinct suid is still far closer to pig and cow than to mouse or elephant. Pig and cow show no excess, and the most diverged species (mouse) shows the most of McCarthy's statistic. |
-| The old chimp assembly biases the alignment tests | It does bias them slightly, but equally for every species (that's what the controls are for), and Test 5 uses modern assemblies of all four great apes. |
+| The father was an extinct pig relative, not a modern pig | An extinct pig relative would still share most of its DNA, and its repeat families, with modern pigs, and would be far closer to pig and cow than to mouse or elephant. Pig and cow show nothing beyond the other controls, and Test 5's pig repeat families are tens of millions of years old, so an extinct relative would carry them too. |
+| The old chimp assembly biases the alignment tests | It does bias them slightly, but about equally for every species (that's what the controls are for), and Test 5 uses modern assemblies of human, chimp, bonobo and gorilla. |
 
 The one result that would revive the hypothesis is a pig-only repeat
 inserted in the human genome but absent from chimp. We looked, with a method
@@ -523,9 +588,11 @@ that finds 96% of planted copies, and found none.
   pig (susScr3) assemblies in the UCSC alignment. Every comparison is against
   control species that share those limitations, and the planted-DNA controls
   measure sensitivity directly.
-- Planted DNA is modern pig sequence. Real fragments from millions of years
-  ago would have changed by roughly 1% on the human side, which is small
-  compared with the ~30% difference between pig and ape DNA.
+- Planted DNA is modern pig sequence. A real fragment from millions of years
+  ago would differ from modern pig by a few percent (changes on both the
+  human and the pig side since then), which is small compared with the ~30%
+  difference between pig and ape DNA. The repeat-search control added 2%
+  mutations to cover this.
 - The 0.003% detection limit applies to aligned, non-repeat sequence. Tests 3
   and 5 cover the rest.
 - Test 5 uses RepeatMasker family names to decide what is "pig-only". Some
@@ -534,8 +601,13 @@ that finds 96% of planted copies, and found none.
   we compare across all apes and with other species' repeats rather than
   counting raw hits.
 - We reproduce McCarthy's segment counts and his Y result, but our match counts
-  are higher than his; his program apparently uses an undocumented rule. The
-  conclusions hold under every counting variant we tried.
+  are higher than his and our autosomal excess is larger (+4.8% vs +1.3%);
+  his program apparently uses an undocumented rule. The species ordering
+  (mouse > dog > pig > cow) holds under every counting variant we tried.
+- The planted-DNA controls replace whole 1 kb windows, which is a simple
+  model of introgression. Real pig tracts would be shorter and scattered
+  (section 3), but tests 1 and 6 count sites one at a time, so what matters
+  for them is the total amount of pig sequence, not how it is arranged.
 
 ## 15. Conclusion
 
@@ -548,10 +620,10 @@ showing it could find pig ancestry far below the amount claimed.
 
 None found any. Pig behaves like cow, dog and the other control mammals in
 every test, and the human genome contains no copies of the pig's own repeat
-elements. McCarthy's measurement of human–bonobo differences is reproducible,
-but it responds just as well to cow, dog or mouse, and it shifts with which
-human genome assembly is used. It reflects differences between assemblies,
-not ancestry.
+elements. McCarthy's direction of effect is reproducible: human 40-mer counts
+do come out above bonobo's. But mouse, dog and cow 40-mers do the same, mouse
+most of all, and the size of the effect shifts with which human genome
+assembly is used. Whatever it reflects, it isn't pig ancestry.
 
 ---
 

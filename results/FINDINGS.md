@@ -3,13 +3,15 @@
 **Bottom line: we find no trace of pig ancestry in the human genome.** We ran
 six tests, each with control mammals and with positive controls showing the
 test can see planted pig DNA. Pig always behaves like the controls. None of
-the ~1.4 million copies of pig-only repeat elements (PRE-1) appears in human,
-chimp, bonobo or gorilla, and pushing the cross back to the great-ape ancestor
-doesn't help.
-We also reproduced McCarthy's own 40-mer statistic. His numbers come out about
-the same as his, but cow, dog and mouse show the same "human excess" (mouse
-three times as strongly as pig), and the result changes sign depending on
-which human assembly you use.
+the ~1.4 million pig-only short repeats (PRE-1 and related SINEs) appears in
+human, chimp, bonobo or gorilla, and pushing the cross back to the great-ape
+ancestor doesn't help.
+We also rebuilt McCarthy's own 40-mer statistic. Human comes out ahead of
+bonobo as he found (our excess is larger, +4.8% vs his +1.3%, because our
+search finds more matches), and his Y-chromosome number reproduces closely.
+But cow, dog and mouse show the same "human excess" (mouse three times as
+strongly as pig), and measured per Mb instead of per segment, the T2T human
+genome falls below bonobo.
 
 Data: UCSC hg38 100-way multiz alignment (chr1–22, chrY) and UCSC genome
 FASTAs (GRCh38, T2T-CHM13, bonobo Mhudiblu, chimp Clint PTRv2, gorilla Kamilah,
@@ -249,10 +251,19 @@ at any sensitivity.
 (Metric: greedy, query strand only. The other three counting variants give the
 same ordering.)
 
-Paired on the same segments, pig is *less* human-biased than dog (−3.2% ± 0.2)
-and mouse (−9.0% ± 0.4), and about equal to cow (+1.3% ± 0.2, similar in size
-to the chimp-vs-bonobo difference). By the logic of the paper, humans would be
-mouse–bonobo hybrids before pig–bonobo ones.
+Paired on the same segments (pig hits ÷ control hits, each genome vs bonobo):
+
+| ratio | human GRCh38 | human T2T | chimp | gorilla |
+|---|---|---|---|---|
+| pig ÷ cow | +1.27% ± 0.22 | +1.55% ± 0.22 | +0.68% ± 0.21 | +0.51% ± 0.22 |
+| pig ÷ dog | −3.17% ± 0.20 | −4.24% ± 0.22 | +0.42% ± 0.20 | −1.57% ± 0.20 |
+| pig ÷ mouse | −8.98% ± 0.44 | −10.87% ± 0.45 | −0.25% ± 0.49 | −2.38% ± 0.48 |
+
+Pig is *less* human-biased than dog and mouse. It is slightly more
+human-biased than cow (+1.3%, a clear statistical difference), but chimp
+shows half that against bonobo, and pairwise ratios move by several percent
+between assemblies. By the logic of the paper, humans would be mouse–bonobo
+hybrids before pig–bonobo ones.
 
 The statistic also depends on the assembly and the normalization. GRCh38 and
 T2T, two assemblies of the same species, differ by 1.3% per segment, the size
