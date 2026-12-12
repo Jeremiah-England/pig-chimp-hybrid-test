@@ -1,0 +1,6 @@
+[project]
+name = "pig-chimp-hybrid-test"
+version = "0.1.0"
+description = "Testing the pig-chimp hybrid hypothesis of human origins with public genome alignments"
+requires-python = ">=3.12"
+dependencies = ["numpy", "matplotlib"]
